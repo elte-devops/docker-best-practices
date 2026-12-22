@@ -1,0 +1,25 @@
+services:
+  web:
+    build: .
+    ports:
+      - "${BIND_IP:-127.0.0.1}:${WEB_PORT:-8081}:8080"
+    volumes:
+      - ./site:/site:ro
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    read_only: true
+    mem_limit: 64m
+    cpus: 0.5
+    logging:
+      driver: local
+      options:
+        max-size: "10m"
+        max-file: "3"

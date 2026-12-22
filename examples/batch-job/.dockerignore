@@ -1,0 +1,2 @@
+# No project files are copied into the image; allow specific files (!filename) if you add COPY steps.
+*

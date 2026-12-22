@@ -1,0 +1,4 @@
+# Only these build inputs may go to the builder.
+*
+!app.py
+!requirements.txt

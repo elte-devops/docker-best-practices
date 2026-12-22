@@ -1,0 +1,21 @@
+services:
+  worker:
+    build: .
+    # Container UID 0 maps to your account on a rootless server. Only work/ is writable.
+    volumes:
+      - ./input.ppm:/input.ppm:ro
+      - ./work:/work
+    network_mode: none
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=32m
+    mem_limit: 256m
+    cpus: 1.0
+    logging:
+      driver: local
+      options:
+        max-size: "10m"
+        max-file: "3"

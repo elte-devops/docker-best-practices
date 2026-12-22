@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+secrets/
+backups/
+*.sql
+!init.sql
+*.dump
+*.tar.gz
+.venv/
+__pycache__/

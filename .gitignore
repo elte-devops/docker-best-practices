@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+secrets/
+backups/
+*.sql
+!examples/python-postgres/init.sql
+*.dump
+*.tar.gz
+__pycache__/
+examples/batch-job/work/

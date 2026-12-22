@@ -1,0 +1,6 @@
+FROM postgres:17-alpine3.24
+# Use Alpine's maintained build of the helper that switches to the postgres user.
+RUN apk upgrade --no-cache \
+    && apk add --no-cache gosu \
+    && rm -f /usr/local/bin/gosu \
+    && gosu nobody true
